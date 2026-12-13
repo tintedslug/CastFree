@@ -1,0 +1,59 @@
+name: Build Unsigned iOS IPA (LiveContainer)
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'ios/**'
+      - '.github/workflows/build-ipa.yml'
+  pull_request:
+    paths:
+      - 'ios/**'
+  workflow_dispatch:
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: |
+          xcodebuild -version
+
+      - name: Build unsigned CastFree.app
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project CastFree.xcodeproj \
+            -target CastFree \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=NO \
+            clean build
+
+      - name: Package unsigned .ipa
+        run: |
+          APP_PATH="ios/build/Build/Products/Release-iphoneos/CastFree.app"
+          test -d "$APP_PATH"
+          rm -rf dist Payload
+          mkdir -p dist Payload
+          cp -R "$APP_PATH" Payload/CastFree.app
+          # Strip any stray signature directory if present
+          rm -rf Payload/CastFree.app/_CodeSignature
+          zip -qry dist/CastFree-unsigned.ipa Payload
+          rm -rf Payload
+          ls -lh dist/CastFree-unsigned.ipa
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CastFree-iOS-unsigned-ipa
+          path: dist/CastFree-unsigned.ipa
+          if-no-files-found: error

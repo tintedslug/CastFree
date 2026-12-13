@@ -1,0 +1,18 @@
+# .NET / Visual Studio
+desktop/**/bin/
+desktop/**/obj/
+desktop/**/.vs/
+*.user
+*.suo
+
+# Xcode / macOS
+ios/build/
+ios/DerivedData/
+ios/**/*.xcuserdatad/
+ios/**/*.xcworkspace/xcuserdata/
+.DS_Store
+
+# Build outputs
+dist/
+Payload/
+*.ipa

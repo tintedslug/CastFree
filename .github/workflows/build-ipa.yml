@@ -31,7 +31,7 @@ jobs:
             -target CastFree \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build \
+            CONFIGURATION_BUILD_DIR="$PWD/build/Products" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
@@ -40,7 +40,7 @@ jobs:
 
       - name: Package unsigned .ipa
         run: |
-          APP_PATH="ios/build/Build/Products/Release-iphoneos/CastFree.app"
+          APP_PATH="ios/build/Products/CastFree.app"
           test -d "$APP_PATH"
           rm -rf dist Payload
           mkdir -p dist Payload

@@ -46,9 +46,9 @@ You do **not** need a Mac or a paid Apple Developer account.
 ```bash
 cd ios
 xcodebuild -project CastFree.xcodeproj -target CastFree -configuration Release \
-  -sdk iphoneos -derivedDataPath build \
+  -sdk iphoneos CONFIGURATION_BUILD_DIR="$PWD/build/Products" \
   CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" clean build
-mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/CastFree.app Payload/
+mkdir -p Payload && cp -R build/Products/CastFree.app Payload/
 zip -qry CastFree-unsigned.ipa Payload && rm -rf Payload
 ```
 

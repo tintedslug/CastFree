@@ -5,6 +5,7 @@ using System.Drawing.Drawing2D;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using CastFree.ViewModels;
+using LinkState = CastFree.ViewModels.LinkState;
 
 namespace CastFree.Services;
 

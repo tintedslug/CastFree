@@ -15,6 +15,12 @@ public partial class App : Application
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
+        DispatcherUnhandledException += (_, ex) =>
+        {
+            MessageBox.Show(ex.Exception.ToString(), "CastFree Error", MessageBoxButton.OK, MessageBoxImage.Error);
+            ex.Handled = true;
+            ExitApplication(fromWindowClose: false);
+        };
 
         _vm = new MainViewModel(Dispatcher);
         _tray = new TrayIconService(_vm, ShowMainWindow, () => ExitApplication(fromWindowClose: false));

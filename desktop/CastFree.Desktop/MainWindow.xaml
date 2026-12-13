@@ -181,7 +181,7 @@
 
                 <ProgressBar Minimum="0"
                              Maximum="1"
-                             Value="{Binding SignalLevel}"
+                             Value="{Binding SignalLevel, Mode=OneWay}"
                              Height="6"
                              Foreground="#16A34A"
                              Background="#E2E8F0"
